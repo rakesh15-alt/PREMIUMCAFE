@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Contact Us</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Poppins:wght@300;400;500&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+
+  font-family:'Poppins',sans-serif;
+
+  background:
+  linear-gradient(rgba(0,0,0,0.65),rgba(0,0,0,0.65)),
+  url('images/cafebackground1.jpeg');
+
+  background-size:cover;
+  background-position:center;
+  background-attachment:fixed;
+
+  color:white;
+
+  min-height:100vh;
+}
+
+/* TOP BAR */
+
+.top-bar{
+
+  width:100%;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  padding:25px 8%;
+}
+
+.logo{
+
+  font-size:2.3rem;
+
+  font-family:'Cinzel',serif;
+
+  color:#d4a762;
+}
+
+.logo span{
+  color:white;
+}
+
+/* MAIN SECTION */
+
+.contact-wrapper{
+
+  width:100%;
+
+  min-height:80vh;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  padding:40px 8%;
+}
+
+/* CARD */
+
+.owner-card{
+
+  position:relative;
+
+  width:100%;
+  max-width:1200px;
+
+  min-height:650px;
+
+  border-radius:35px;
+
+  overflow:hidden;
+
+  transition:0.7s;
+
+  border:1px solid rgba(255,255,255,0.1);
+
+  background:rgba(255,255,255,0.04);
+
+  backdrop-filter:blur(12px);
+
+  box-shadow:
+  0 0 25px rgba(212,167,98,0.1);
+}
+
+/* HOVER EFFECT */
+
+.owner-card:hover{
+
+  transform:translateY(-12px) scale(1.01);
+
+  box-shadow:
+  0 0 45px rgba(212,167,98,0.3);
+}
+
+.owner-card:hover img{
+
+  transform:scale(1.08);
+}
+
+/* IMAGE */
+
+.owner-card img{
+
+  position:absolute;
+
+  width:100%;
+  height:100%;
+
+  object-fit:cover;
+
+  transition:1s;
+}
+
+/* OVERLAY */
+
+.overlay{
+
+  position:absolute;
+  inset:0;
+
+  background:
+  linear-gradient(
+  to top,
+  rgba(0,0,0,0.92),
+  rgba(0,0,0,0.35)
+  );
+
+  padding:60px;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+}
+
+/* TEXT */
+
+.overlay h1{
+
+  font-size:4rem;
+
+  color:#d4a762;
+
+  font-family:'Cinzel',serif;
+
+  margin-bottom:10px;
+}
+
+.overlay h3{
+
+  font-size:1.5rem;
+
+  font-weight:400;
+
+  margin-bottom:20px;
+
+  color:#f3f3f3;
+}
+
+.overlay p{
+
+  max-width:600px;
+
+  line-height:1.8;
+
+  margin-bottom:30px;
+
+  color:#e5e5e5;
+}
+
+/* CONTACT LINKS */
+
+.contact-info{
+
+  display:flex;
+  flex-direction:column;
+
+  gap:18px;
+}
+
+.contact-info a{
+
+  text-decoration:none;
+
+  color:white;
+
+  width:fit-content;
+
+  padding:14px 22px;
+
+  border-radius:15px;
+
+  background:rgba(255,255,255,0.08);
+
+  backdrop-filter:blur(10px);
+
+  transition:0.5s;
+
+  border:1px solid rgba(255,255,255,0.08);
+}
+
+.contact-info a:hover{
+
+  transform:translateX(12px);
+
+  background:#d4a762;
+
+  color:black;
+}
+
+/* BACK BUTTON */
+
+.bottom-btn{
+
+  width:100%;
+
+  display:flex;
+  justify-content:center;
+
+  padding-bottom:60px;
+}
+
+.home-btn{
+
+  text-decoration:none;
+
+  padding:15px 35px;
+
+  border-radius:40px;
+
+  background:#d4a762;
+
+  color:black;
+
+  font-weight:bold;
+
+  transition:0.5s;
+}
+
+.home-btn:hover{
+
+  transform:translateY(-6px) scale(1.08);
+
+  background:white;
+}
+
+/* FOOTER */
+
+.footer{
+
+  width:100%;
+
+  background:black;
+
+  text-align:center;
+
+  padding:40px 20px;
+}
+
+.footer h1{
+
+  color:#d4a762;
+
+  font-family:'Cinzel',serif;
+
+  letter-spacing:5px;
+
+  font-size:2rem;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+  .top-bar{
+
+    flex-direction:column;
+
+    gap:15px;
+  }
+
+  .logo{
+
+    font-size:1.8rem;
+  }
+
+  .contact-wrapper{
+
+    padding:25px;
+  }
+
+  .owner-card{
+
+    min-height:750px;
+  }
+
+  .overlay{
+
+    padding:30px;
+  }
+
+  .overlay h1{
+
+    font-size:2.3rem;
+  }
+
+  .overlay h3{
+
+    font-size:1.1rem;
+  }
+
+  .overlay p{
+
+    font-size:0.92rem;
+  }
+
+  .contact-info a{
+
+    width:100%;
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- TOP -->
+
+<div class="top-bar">
+
+<h1 class="logo">
+Golden <span>Brew Cafe</span>
+</h1>
+
+</div>
+
+<!-- MAIN -->
+
+<section class="contact-wrapper">
+
+<div class="owner-card">
+
+<img src="images/owner.jpeg" alt="Owner">
+
+<div class="overlay">
+
+<h1>MANAV</h1>
+
+<h3>Founder Of XCAFE</h3>
+
+<p>
+Welcome to Golden Brew Cafe —
+where luxury meets comfort and every coffee tells a story.
+Our mission is to create unforgettable moments through premium drinks,
+beautiful ambience and warm hospitality.
+</p>
+
+<div class="contact-info">
+
+<a href="tel:+91XXXXXXXXXX">
+📞 +91 XXXXXXXXXX
+</a>
+
+<a href="mailto:manav@gmail.com">
+✉ manav@gmail.com
+</a>
+
+<a href="https://instagram.com" target="_blank">
+📸 @goldenbrewcafe
+</a>
+
+<a href="https://maps.google.com" target="_blank">
+📍 Silchar, Assam
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- BUTTON -->
+
+<div class="bottom-btn">
+
+<a href="index.html" class="home-btn">
+⬅ Back To Home
+</a>
+
+</div>
+
+<!-- FOOTER -->
+
+<div class="footer">
+
+<h1>
+CONTACT US FOR MORE.
+</h1>
+
+</div>
+
+</body>
+</html>

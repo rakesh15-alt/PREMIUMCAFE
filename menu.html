@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Menu</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.72),rgba(0,0,0,0.72)),
+    url('images/aboutsectiontheme.jpeg');
+
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+
+    color:white;
+
+    min-height:100vh;
+}
+
+/* TOP BAR */
+
+.top-bar{
+
+    width:100%;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:25px 8%;
+}
+
+.logo{
+
+    font-size:2.3rem;
+
+    font-family:'Cinzel',serif;
+
+    color:#d4a762;
+}
+
+.logo span{
+    color:white;
+}
+
+/* TITLE */
+
+.page-title{
+
+    text-align:center;
+
+    font-size:3.5rem;
+
+    color:#d4a762;
+
+    margin-top:20px;
+
+    letter-spacing:4px;
+
+    font-family:'Cinzel',serif;
+}
+
+/* MENU GRID */
+
+.menu-grid{
+
+    width:100%;
+
+    padding:70px 6%;
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:35px;
+}
+
+/* MENU CARD */
+
+.menu-box{
+
+    position:relative;
+
+    height:260px;
+
+    border-radius:30px;
+
+    overflow:hidden;
+
+    text-decoration:none;
+
+    background:rgba(255,255,255,0.05);
+
+    backdrop-filter:blur(12px);
+
+    border:1px solid rgba(255,255,255,0.08);
+
+    transition:0.7s;
+
+    cursor:pointer;
+
+    box-shadow:
+    0 0 25px rgba(212,167,98,0.08);
+}
+
+/* IMAGE */
+
+.menu-box img{
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    transition:1s;
+}
+
+/* HOVER EFFECT */
+
+.menu-box:hover{
+
+    transform:translateY(-12px) scale(1.03);
+
+    box-shadow:
+    0 0 45px rgba(212,167,98,0.25);
+}
+
+.menu-box:hover img{
+
+    transform:scale(1.18);
+}
+
+/* OVERLAY */
+
+.menu-overlay{
+
+    position:absolute;
+    inset:0;
+
+    background:
+    linear-gradient(
+    transparent,
+    rgba(0,0,0,0.96)
+    );
+
+    display:flex;
+    justify-content:flex-end;
+    align-items:flex-start;
+    flex-direction:column;
+
+    padding:30px;
+
+    transition:0.6s;
+}
+
+/* TITLE */
+
+.menu-overlay h2{
+
+    color:#d4a762;
+
+    font-size:2rem;
+
+    font-family:'Cinzel',serif;
+
+    margin-bottom:12px;
+
+    transform:translateY(30px);
+
+    transition:0.6s;
+}
+
+/* TEXT */
+
+.menu-overlay p{
+
+    color:#f2f2f2;
+
+    line-height:1.6;
+
+    font-size:0.95rem;
+
+    opacity:0;
+
+    transform:translateY(40px);
+
+    transition:0.6s;
+}
+
+/* SHOW TEXT ON HOVER */
+
+.menu-box:hover .menu-overlay h2{
+
+    transform:translateY(0);
+}
+
+.menu-box:hover .menu-overlay p{
+
+    opacity:1;
+
+    transform:translateY(0);
+}
+
+/* BUTTON */
+
+.button-area{
+
+    width:100%;
+
+    display:flex;
+    justify-content:center;
+
+    padding-bottom:70px;
+}
+
+.home-btn{
+
+    text-decoration:none;
+
+    padding:15px 35px;
+
+    border-radius:40px;
+
+    background:#d4a762;
+
+    color:black;
+
+    font-weight:bold;
+
+    transition:0.5s;
+}
+
+.home-btn:hover{
+
+    transform:translateY(-6px) scale(1.08);
+
+    background:white;
+}
+
+/* FOOTER */
+
+.footer{
+
+    width:100%;
+
+    background:black;
+
+    padding:40px 20px;
+
+    text-align:center;
+}
+
+.footer h1{
+
+    color:#d4a762;
+
+    font-size:2rem;
+
+    letter-spacing:5px;
+
+    font-family:'Cinzel',serif;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+    .menu-grid{
+
+        grid-template-columns:1fr;
+
+        padding:40px 7%;
+    }
+
+    .menu-box{
+
+        height:320px;
+    }
+
+    .page-title{
+
+        font-size:2.3rem;
+    }
+
+    .logo{
+
+        font-size:1.8rem;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- TOP -->
+
+<div class="top-bar">
+
+<h1 class="logo">
+Golden <span>Brew Cafe</span>
+</h1>
+
+</div>
+
+<!-- TITLE -->
+
+<h1 class="page-title">
+Explore Our Menu
+</h1>
+
+<!-- MENU GRID -->
+
+<section class="menu-grid">
+
+<!-- COFFEE -->
+
+<a href="coffee.html" class="menu-box">
+
+<img src="images/coffee1.jpeg">
+
+<div class="menu-overlay">
+
+<h2>Coffee</h2>
+
+<p>
+Premium handcrafted coffees with luxury flavors.
+</p>
+
+</div>
+
+</a>
+
+<!-- DRINKS -->
+
+<a href="drinks.html" class="menu-box">
+
+<img src="images/drink1.jpeg">
+
+<div class="menu-overlay">
+
+<h2>Drinks</h2>
+
+<p>
+Refreshing cold beverages and signature drinks.
+</p>
+
+</div>
+
+</a>
+
+<!-- DESSERTS -->
+
+<a href="deserts.html" class="menu-box">
+
+<img src="images/starter5.jpeg">
+
+<div class="menu-overlay">
+
+<h2>Desserts</h2>
+
+<p>
+Luxury desserts crafted with sweetness and art.
+</p>
+
+</div>
+
+</a>
+
+<!-- SNACKS -->
+
+<a href="snacks.html" class="menu-box">
+
+<img src="images/snacks4.jpeg">
+
+<div class="menu-overlay">
+
+<h2>Snacks</h2>
+
+<p>
+Delicious premium snacks for every coffee moment.
+</p>
+
+</div>
+
+</a>
+
+<!-- SPECIAL ITEMS -->
+
+<a href="specialitems.html" class="menu-box">
+
+<img src="images/combo4.jpeg">
+
+<div class="menu-overlay">
+
+<h2>Special Items</h2>
+
+<p>
+Exclusive signature menu crafted by Golden Brew.
+</p>
+
+</div>
+
+</a>
+
+<!-- OFFERS -->
+
+<a href="offers.html" class="menu-box">
+
+<img src="images/combo1.jpeg">
+
+<div class="menu-overlay">
+
+<h2>Offers</h2>
+
+<p>
+Luxury combos and exciting premium cafe offers.
+</p>
+
+</div>
+
+</a>
+
+</section>
+
+<!-- BUTTON -->
+
+<div class="button-area">
+
+<a href="index.html" class="home-btn">
+⬅ Back To Home
+</a>
+
+</div>
+
+<!-- FOOTER -->
+
+<div class="footer">
+
+<h1>
+BE PATIENCE, GOOD THINGS ARE COMING SOON!
+</h1>
+
+</div>
+
+</body>
+</html>

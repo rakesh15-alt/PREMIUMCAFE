@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>About Golden Brew</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Poppins:wght@300;400;500&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    min-height:100vh;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.55)),
+    url('images/cafebackground1.jpeg');
+
+    background-size:cover;
+
+    background-position:center;
+
+    background-repeat:no-repeat;
+
+    background-attachment:fixed;
+}
+/* MAIN SECTION */
+
+.book-container{
+    width:100%;
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:30px;
+
+    background:rgba(0,0,0,0.45);
+
+    backdrop-filter:blur(4px);
+}
+
+/* BOOK */
+
+.book{
+    position:relative;
+
+    width:90%;
+    max-width:900px;
+    height:600px;
+
+    perspective:2000px;
+}
+
+/* PAGE */
+
+.page{
+    position:absolute;
+
+    width:100%;
+    height:100%;
+
+    border-radius:25px;
+
+    overflow:hidden;
+
+    transform-origin:left;
+
+    transition:1s;
+
+    background-size:cover;
+    background-position:center;
+
+    box-shadow:
+    0 0 20px rgba(212,167,98,0.15),
+    0 0 50px rgba(212,167,98,0.08);
+
+    border:2px solid rgba(212,167,98,0.3);
+}
+
+/* BORDER ANIMATION */
+
+.page::before{
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    border-radius:25px;
+
+    padding:2px;
+
+    background:linear-gradient(
+    45deg,
+    #d4a762,
+    transparent,
+    #fff,
+    transparent,
+    #d4a762
+    );
+
+    background-size:300%;
+
+    animation:borderMove 5s linear infinite;
+
+    -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+
+    -webkit-mask-composite:xor;
+}
+
+@keyframes borderMove{
+
+    0%{
+        background-position:0% 50%;
+    }
+
+    100%{
+        background-position:300% 50%;
+    }
+
+}
+
+/* OVERLAY */
+
+.overlay{
+    position:absolute;
+    inset:0;
+
+    background:rgba(0,0,0,0.6);
+}
+
+/* CONTENT */
+
+.content{
+    position:relative;
+    z-index:2;
+
+    height:100%;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+
+    padding:70px;
+
+    color:white;
+}
+
+.content h1{
+    font-size:3.5rem;
+
+    color:#d4a762;
+
+    margin-bottom:25px;
+
+    font-family:'Cinzel',serif;
+}
+
+.content p{
+    line-height:2;
+    font-size:1rem;
+    color:#f3f3f3;
+}
+
+/* BUTTONS */
+
+.buttons{
+    position:absolute;
+
+    bottom:40px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    display:flex;
+    gap:20px;
+
+    z-index:10;
+}
+
+.buttons button,
+.home-btn{
+
+    padding:14px 30px;
+
+    border:none;
+
+    border-radius:40px;
+
+    background:#d4a762;
+
+    color:black;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:0.5s;
+
+    text-decoration:none;
+}
+
+.buttons button:hover,
+.home-btn:hover{
+
+    transform:translateY(-5px) scale(1.08);
+
+    background:white;
+}
+
+/* PAGE ANIMATION */
+
+.flipped{
+    transform:rotateY(-180deg);
+}
+
+/* INDIVIDUAL PAGES */
+
+.page1{
+    background-image:url('images/cafebackground1.jpeg');
+    z-index:5;
+}
+
+.page2{
+    background-image:url('images/cafebackground2.jpeg');
+    z-index:4;
+}
+
+.page3{
+    background-image:url('images/cafebackgroumd3.jpeg');
+    z-index:3;
+}
+
+.page4{
+    background-image:url('images/cafebackgroumd4.jpeg');
+    z-index:2;
+}
+
+.page5{
+    background-image:url('images/cafebackground1.jpeg');
+    z-index:1;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    body{
+        overflow:auto;
+    }
+
+    .book-container{
+
+        padding:20px;
+
+        min-height:100vh;
+
+        align-items:center;
+    }
+
+    .book{
+
+        width:100%;
+
+        max-width:100%;
+
+        height:85vh;
+
+        min-height:650px;
+    }
+
+    .page{
+
+        border-radius:20px;
+    }
+
+    .content{
+
+        padding:30px 25px;
+
+        justify-content:flex-start;
+
+        overflow-y:auto;
+    }
+
+    .content h1{
+
+        font-size:2rem;
+
+        margin-bottom:18px;
+
+        line-height:1.2;
+    }
+
+    .content p{
+
+        font-size:0.92rem;
+
+        line-height:1.9;
+    }
+
+    .buttons{
+
+        width:100%;
+
+        left:0;
+
+        bottom:15px;
+
+        transform:none;
+
+        justify-content:center;
+
+        padding:0 15px;
+
+        gap:12px;
+
+        flex-wrap:wrap;
+    }
+
+    .buttons button,
+    .home-btn{
+
+        padding:12px 22px;
+
+        font-size:0.9rem;
+    }
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="book-container">
+
+<div class="book">
+
+<!-- PAGE 1 -->
+
+<div class="page page1">
+
+<div class="overlay"></div>
+
+<div class="content">
+
+<h1>Golden Brew</h1>
+
+<p>
+Golden Brew Cafe was born from the dream of creating a luxurious escape for coffee lovers.
+Every corner of our cafe is designed to provide comfort, elegance and warmth. From handcrafted
+coffee to premium desserts, we focus on quality and artistic presentation. The rich aroma of
+fresh coffee beans, golden lighting and aesthetic interiors create a relaxing atmosphere where
+people can enjoy peaceful conversations and unforgettable moments. Our goal is to make every
+visitor feel special while experiencing luxury and comfort together in one perfect place.
+</p>
+
+</div>
+
+</div>
+
+<!-- PAGE 2 -->
+
+<div class="page page2">
+
+<div class="overlay"></div>
+
+<div class="content">
+
+<h1>Luxury Ambience</h1>
+
+<p>
+Inside Golden Brew Cafe, modern luxury meets cozy comfort. Our interiors feature elegant
+lighting, premium seating and warm coffee-inspired colors that create a calm and stylish
+environment. Every design element is carefully selected to provide an unforgettable experience.
+Whether visitors come for work, meetings or relaxation, the atmosphere helps them feel peaceful
+and inspired. Soft music, artistic decor and premium service make Golden Brew more than a cafe.
+It becomes a destination where people create memories while enjoying handcrafted drinks and
+beautiful surroundings every single day.
+</p>
+
+</div>
+
+</div>
+
+<!-- PAGE 3 -->
+
+<div class="page page3">
+
+<div class="overlay"></div>
+
+<div class="content">
+
+<h1>Crafted With Passion</h1>
+
+<p>
+Our menu is built with creativity, passion and premium ingredients. Every coffee is prepared
+carefully by skilled baristas who focus on both flavor and presentation. We believe coffee
+should not only taste amazing but also look artistic and luxurious. From cold brews to desserts,
+each item is designed to create a memorable experience for customers. Golden Brew Cafe constantly
+experiments with flavors and aesthetics to deliver something unique. We combine modern cafe culture
+with elegance so visitors always discover something special whenever they visit our cafe.
+</p>
+
+</div>
+
+</div>
+
+<!-- PAGE 4 -->
+
+<div class="page page4">
+
+<div class="overlay"></div>
+
+<div class="content">
+
+<h1>Moments & Memories</h1>
+
+<p>
+Golden Brew Cafe is a place where people celebrate moments and create beautiful memories.
+Friends gather for conversations, couples enjoy peaceful evenings and creators find inspiration
+within our aesthetic environment. Every photograph captured inside our cafe reflects warmth,
+luxury and artistic beauty. We designed the space to feel welcoming while maintaining a premium
+experience for every guest. The combination of coffee aromas, soft lights and modern interiors
+creates a magical atmosphere that people remember long after they leave. Golden Brew is not
+simply a cafe — it is an experience filled with emotions and unforgettable moments.
+</p>
+
+</div>
+
+</div>
+
+<!-- PAGE 5 -->
+
+<div class="page page5">
+
+<div class="overlay"></div>
+
+<div class="content">
+
+<h1>Our Promise</h1>
+
+<p>
+At Golden Brew Cafe, our promise is simple — to provide luxury, comfort and unforgettable flavors.
+We are dedicated to offering high-quality coffee, premium service and a relaxing atmosphere where
+everyone feels welcome. Every customer is important to us and we aim to create experiences that
+bring happiness and comfort. Our team works passionately every day to maintain the elegance and
+warmth that define Golden Brew. As we continue growing, our mission remains the same: to become
+a destination where people connect, relax and enjoy the beauty of premium cafe culture together.
+</p>
+
+<br><br>
+
+<a href="index.html" class="home-btn">
+⬅ Back To Home
+</a>
+
+</div>
+
+</div>
+
+<!-- BUTTONS -->
+
+<div class="buttons">
+
+<button id="prev">
+⬅ Previous
+</button>
+
+<button id="next">
+Next ➜
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const pages = document.querySelectorAll(".page");
+
+let current = 0;
+
+document.getElementById("next").onclick = () => {
+
+    if(current < pages.length){
+
+        pages[current].classList.add("flipped");
+
+        current++;
+    }
+};
+
+document.getElementById("prev").onclick = () => {
+
+    if(current > 0){
+
+        current--;
+
+        pages[current].classList.remove("flipped");
+    }
+};
+
+</script>
+
+</body>
+</html>

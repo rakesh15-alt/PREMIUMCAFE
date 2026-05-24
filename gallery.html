@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Gallery</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:
+    linear-gradient(to right,#0a0a0a,#1b120d,#0a0a0a);
+
+    color:white;
+
+    min-height:100vh;
+}
+
+/* TOP BAR */
+
+.top-bar{
+
+    width:100%;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:25px 8%;
+}
+
+.logo{
+
+    font-size:2.3rem;
+
+    font-family:'Cinzel',serif;
+
+    color:#d4a762;
+}
+
+.logo span{
+    color:white;
+}
+
+/* TITLE */
+
+.page-title{
+
+    text-align:center;
+
+    font-size:3.5rem;
+
+    color:#d4a762;
+
+    margin-top:20px;
+
+    letter-spacing:4px;
+
+    font-family:'Cinzel',serif;
+}
+
+/* GALLERY GRID */
+
+.gallery-grid{
+
+    width:100%;
+
+    padding:60px 6%;
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:30px;
+}
+
+/* CARD */
+
+.gallery-card{
+
+    position:relative;
+
+    height:340px;
+
+    overflow:hidden;
+
+    border-radius:30px;
+
+    background:rgba(255,255,255,0.05);
+
+    backdrop-filter:blur(10px);
+
+    border:1px solid rgba(255,255,255,0.08);
+
+    transition:0.7s;
+
+    cursor:pointer;
+
+    box-shadow:
+    0 0 25px rgba(212,167,98,0.08);
+
+    opacity:0;
+
+    transform:translateY(-250px);
+
+    animation:dropDown 1.2s forwards;
+}
+
+/* FALL ANIMATION */
+
+.gallery-card:nth-child(1){
+    animation-delay:0.2s;
+}
+
+.gallery-card:nth-child(2){
+    animation-delay:0.4s;
+}
+
+.gallery-card:nth-child(3){
+    animation-delay:0.6s;
+}
+
+.gallery-card:nth-child(4){
+    animation-delay:0.8s;
+}
+
+.gallery-card:nth-child(5){
+    animation-delay:1s;
+}
+
+.gallery-card:nth-child(6){
+    animation-delay:1.2s;
+}
+
+.gallery-card:nth-child(7){
+    animation-delay:1.4s;
+}
+
+.gallery-card:nth-child(8){
+    animation-delay:1.6s;
+}
+
+.gallery-card:nth-child(9){
+    animation-delay:1.8s;
+}
+
+@keyframes dropDown{
+
+    0%{
+        opacity:0;
+        transform:translateY(-250px) rotate(-6deg);
+    }
+
+    70%{
+        transform:translateY(20px);
+    }
+
+    100%{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* IMAGE */
+
+.gallery-card img{
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    transition:1s;
+}
+
+/* HOVER */
+
+.gallery-card:hover{
+
+    transform:translateY(-10px) scale(1.03);
+
+    box-shadow:
+    0 0 40px rgba(212,167,98,0.25);
+}
+
+.gallery-card:hover img{
+
+    transform:scale(1.18);
+}
+
+/* OVERLAY */
+
+.gallery-text{
+
+    position:absolute;
+
+    bottom:0;
+    left:0;
+
+    width:100%;
+
+    padding:25px;
+
+    background:
+    linear-gradient(
+    transparent,
+    rgba(0,0,0,0.95)
+    );
+
+    transform:translateY(60px);
+
+    transition:0.6s;
+}
+
+.gallery-card:hover .gallery-text{
+
+    transform:translateY(0);
+}
+
+/* TEXT */
+
+.gallery-text h2{
+
+    color:#d4a762;
+
+    font-size:1.4rem;
+
+    margin-bottom:10px;
+
+    font-family:'Cinzel',serif;
+}
+
+.gallery-text p{
+
+    font-size:0.92rem;
+
+    line-height:1.6;
+
+    color:#f2f2f2;
+}
+
+/* BUTTON */
+
+.button-area{
+
+    width:100%;
+
+    display:flex;
+    justify-content:center;
+
+    padding-bottom:70px;
+}
+
+.home-btn{
+
+    text-decoration:none;
+
+    padding:15px 35px;
+
+    border-radius:40px;
+
+    background:#d4a762;
+
+    color:black;
+
+    font-weight:bold;
+
+    transition:0.5s;
+}
+
+.home-btn:hover{
+
+    transform:translateY(-6px) scale(1.08);
+
+    background:white;
+}
+
+/* FOOTER */
+
+.footer{
+
+    width:100%;
+
+    background:black;
+
+    padding:40px 20px;
+
+    text-align:center;
+}
+
+.footer h1{
+
+    color:#d4a762;
+
+    font-size:2rem;
+
+    letter-spacing:5px;
+
+    font-family:'Cinzel',serif;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    .top-bar{
+
+        justify-content:center;
+    }
+
+    .logo{
+
+        font-size:1.8rem;
+    }
+
+    .page-title{
+
+        font-size:2.3rem;
+    }
+
+    .gallery-grid{
+
+        grid-template-columns:1fr;
+
+        padding:40px 7%;
+    }
+
+    .gallery-card{
+
+        height:380px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- TOP -->
+
+<div class="top-bar">
+
+<h1 class="logo">
+Golden <span>Brew Cafe</span>
+</h1>
+
+</div>
+
+<!-- TITLE -->
+
+<h1 class="page-title">
+Cafe Gallery
+</h1>
+
+<!-- GRID -->
+
+<section class="gallery-grid">
+
+<!-- CARD 1 -->
+
+<div class="gallery-card">
+
+<img src="images/cafebackgroumd3.jpeg">
+
+<div class="gallery-text">
+
+<h2>Luxury Coffee</h2>
+
+<p>
+Experience handcrafted premium coffee moments.
+</p>
+
+</div>
+
+</div>
+
+<!-- CARD 2 -->
+
+<div class="gallery-card">
+
+<img src="images/cafebackground2.jpeg">
+
+<div class="gallery-text">
+
+<h2>Premium Interior</h2>
+
+<p>
+Elegant luxury ambience with artistic interiors.
+</p>
+
+</div>
+
+</div>
+
+<!-- CARD 3 -->
+
+<div class="gallery-card">
+
+<img src="images/cafebackgroumd4.jpeg">
+
+<div class="gallery-text">
+
+<h2>Dessert Corner</h2>
+
+<p>
+Sweet handcrafted desserts with luxury presentation.
+</p>
+
+</div>
+
+</div>
+
+<!-- CARD 4 -->
+
+<div class="gallery-card">
+
+<img src="images/cafebackground1.jpeg">
+
+<div class="gallery-text">
+
+<h2>Night Ambience</h2>
+
+<p>
+Enjoy peaceful evenings with aesthetic cafe vibes.
+</p>
+
+</div>
+
+</div>
+
+<!-- CARD 5 -->
+
+<div class="gallery-card">
+
+<img src="images/cafebackgroumd3.jpeg">
+
+<div class="gallery-text">
+
+<h2>Mocha Special</h2>
+
+<p>
+Signature mocha blend crafted with perfection.
+</p>
+
+</div>
+
+</div>
+
+<!-- CARD 6 -->
+
+<div class="gallery-card">
+
+<img src="images/cafebackground2.jpeg">
+
+<div class="gallery-text">
+
+<h2>Cold Brew</h2>
+
+<p>
+Refreshing cold brew with smooth coffee texture.
+</p>
+
+</div>
+
+</div>
+
+<!-- CARD 7 -->
+
+<div class="gallery-card">
+
+<img src="images/cafebackgroumd4.jpeg">
+
+<div class="gallery-text">
+
+<h2>Premium Drinks</h2>
+
+<p>
+Luxury handcrafted beverages made with passion.
+</p>
+
+</div>
+
+</div>
+
+<!-- CARD 8 -->
+
+<div class="gallery-card">
+
+<img src="images/cafebackground1.jpeg">
+
+<div class="gallery-text">
+
+<h2>Aesthetic Vibes</h2>
+
+<p>
+Capture unforgettable moments inside Golden Brew.
+</p>
+
+</div>
+
+</div>
+
+<!-- CARD 9 -->
+
+<div class="gallery-card">
+
+<img src="images/cafebackgroumd4.jpeg">
+
+<div class="gallery-text">
+
+<h2>Coffee Art</h2>
+
+<p>
+Beautiful coffee presentation with artistic design.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- BUTTON -->
+
+<div class="button-area">
+
+<a href="index.html" class="home-btn">
+⬅ Back To Home
+</a>
+
+</div>
+
+<!-- FOOTER -->
+
+<div class="footer">
+
+<h1>
+YOU WILL LOVE THIS
+</h1>
+
+</div>
+
+</body>
+</html>

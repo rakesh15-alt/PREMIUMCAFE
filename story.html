@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Our Story</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.75),rgba(0,0,0,0.75)),
+    url('images/aboutsectiontheme.jpeg');
+
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+
+    color:white;
+
+    min-height:100vh;
+
+    overflow-x:hidden;
+}
+
+/* TOP BAR */
+
+.top-bar{
+
+    width:100%;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:25px 8%;
+}
+
+.logo{
+
+    font-size:2.3rem;
+
+    font-family:'Cinzel',serif;
+
+    color:#d4a762;
+}
+
+.logo span{
+    color:white;
+}
+
+/* TITLE */
+
+.page-title{
+
+    text-align:center;
+
+    font-size:3.5rem;
+
+    color:#d4a762;
+
+    margin-top:20px;
+
+    letter-spacing:4px;
+
+    font-family:'Cinzel',serif;
+}
+
+/* STORY SECTION */
+
+.story-section{
+
+    width:100%;
+
+    min-height:70vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:70px 7%;
+}
+
+/* STORY BOX */
+
+.story-box{
+
+    position:relative;
+
+    width:100%;
+    max-width:950px;
+
+    min-height:500px;
+
+    border-radius:35px;
+
+    overflow:hidden;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.75)),
+    url('images/storybg.jpg');
+
+    background-size:cover;
+    background-position:center;
+
+    border:1px solid rgba(255,255,255,0.08);
+
+    box-shadow:
+    0 0 30px rgba(212,167,98,0.08);
+
+    padding:60px;
+
+    transition:0.7s;
+
+    opacity:0;
+
+    transform:translateY(-250px);
+
+    animation:dropDown 1.3s forwards;
+}
+
+/* FALL ANIMATION */
+
+@keyframes dropDown{
+
+    0%{
+        opacity:0;
+        transform:translateY(-250px) rotate(-4deg);
+    }
+
+    70%{
+        transform:translateY(20px);
+    }
+
+    100%{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* HOVER */
+
+.story-box:hover{
+
+    transform:translateY(-10px) scale(1.02);
+
+    box-shadow:
+    0 0 45px rgba(212,167,98,0.25);
+}
+
+/* STORY TITLE */
+
+.story-box h2{
+
+    color:#d4a762;
+
+    font-size:2.8rem;
+
+    margin-bottom:30px;
+
+    font-family:'Cinzel',serif;
+}
+
+/* TYPEWRITER TEXT */
+
+.story-text{
+
+    font-size:1rem;
+
+    line-height:2;
+
+    color:#f3f3f3;
+
+    border-right:3px solid #d4a762;
+
+    white-space:pre-wrap;
+
+    overflow:hidden;
+
+    width:0;
+
+    animation:
+    typing 9s steps(900,end) forwards,
+    blink 0.8s infinite;
+}
+
+/* TYPEWRITER */
+
+@keyframes typing{
+
+    from{
+        width:0;
+    }
+
+    to{
+        width:100%;
+    }
+}
+
+@keyframes blink{
+
+    50%{
+        border-color:transparent;
+    }
+}
+
+/* BUTTON */
+
+.button-area{
+
+    width:100%;
+
+    display:flex;
+    justify-content:center;
+
+    padding-bottom:70px;
+}
+
+.home-btn{
+
+    text-decoration:none;
+
+    padding:15px 35px;
+
+    border-radius:40px;
+
+    background:#d4a762;
+
+    color:black;
+
+    font-weight:bold;
+
+    transition:0.5s;
+}
+
+.home-btn:hover{
+
+    transform:translateY(-6px) scale(1.08);
+
+    background:white;
+}
+
+/* FOOTER */
+
+.footer{
+
+    width:100%;
+
+    background:black;
+
+    padding:40px 20px;
+
+    text-align:center;
+}
+
+.footer h1{
+
+    color:#d4a762;
+
+    font-size:2rem;
+
+    letter-spacing:5px;
+
+    font-family:'Cinzel',serif;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    .logo{
+
+        font-size:1.8rem;
+    }
+
+    .page-title{
+
+        font-size:2.2rem;
+    }
+
+    .story-box{
+
+        padding:35px;
+
+        min-height:600px;
+    }
+
+    .story-box h2{
+
+        font-size:2rem;
+    }
+
+    .story-text{
+
+        font-size:0.92rem;
+
+        line-height:1.9;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- TOP -->
+
+<div class="top-bar">
+
+<h1 class="logo">
+Golden <span>Brew Cafe</span>
+</h1>
+
+</div>
+
+<!-- TITLE -->
+
+<h1 class="page-title">
+Our Story
+</h1>
+
+<!-- STORY -->
+
+<section class="story-section">
+
+<div class="story-box">
+
+<h2>
+The Story Behind Golden Brew
+</h2>
+
+<p class="story-text">
+Golden Brew Cafe began with one simple dream —
+to create a luxurious space where coffee lovers could escape reality
+and experience comfort, beauty and unforgettable flavors together.
+
+What started as a small idea slowly transformed into an aesthetic destination
+filled with warm lights, premium interiors and handcrafted coffee culture.
+Every corner of our cafe was designed carefully to create peaceful moments,
+beautiful memories and a relaxing atmosphere for every visitor.
+
+From signature coffees to artistic desserts,
+our passion is reflected in every detail we serve.
+Golden Brew is not just a cafe —
+it is a feeling, an experience and a lifestyle created for people
+who love luxury, creativity and unforgettable vibes.
+</p>
+
+</div>
+
+</section>
+
+<!-- BUTTON -->
+
+<div class="button-area">
+
+<a href="index.html" class="home-btn">
+⬅ Back To Home
+</a>
+
+</div>
+
+<!-- FOOTER -->
+
+<div class="footer">
+
+<h1>
+BREWED WITH PASSION ☕
+</h1>
+
+</div>
+
+</body>
+
+</html>
